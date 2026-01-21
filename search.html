@@ -1,0 +1,55 @@
+<a href="index.html">← Back to Register</a>
+<br><br>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search Blood Donor</title>
+</head>
+<body>
+
+<h2>Search Blood Donor</h2>
+
+Blood Group:
+<select id="searchGroup">
+    <option>A+</option>
+    <option>A-</option>
+    <option>B+</option>
+    <option>B-</option>
+    <option>O+</option>
+    <option>O-</option>
+    <option>AB+</option>
+    <option>AB-</option>
+</select>
+<br><br>
+
+City:
+<input type="text" id="searchCity">
+<br><br>
+
+<button onclick="searchDonor()">Search</button>
+
+<div id="result"></div>
+
+<script>
+function searchDonor() {
+    let group = document.getElementById("searchGroup").value;
+    let city = document.getElementById("searchCity").value;
+
+    let donors = JSON.parse(localStorage.getItem("donors")) || [];
+    let found = donors.filter(d =>
+        d.bloodGroup === group &&
+        d.city.toLowerCase() === city.toLowerCase()
+    );
+
+    let output = "";
+    found.forEach(d => {
+        output += `<p><b>${d.name}</b> - ${d.phone}</p>`;
+    });
+
+    document.getElementById("result").innerHTML =
+        output || "No donor found";
+}
+</script>
+
+</body>
+</html>

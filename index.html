@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Blood Donation Website</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Blood Donation Website</h1>
+<p>Donate blood, save lives ❤️</p>
+<a href="search.html">Search Blood Donors</a>
+<br><br>
+
+
+<h2>Register as Donor</h2>
+
+<form id="donorForm">
+
+    Name:<br>
+    <input type="text" id="name"><br><br>
+
+    Age:<br>
+    <input type="number" id="age"><br><br>
+
+    Blood Group:<br>
+    <select id="bloodGroup">
+        <option>A+</option>
+        <option>A-</option>
+        <option>B+</option>
+        <option>B-</option>
+        <option>O+</option>
+        <option>O-</option>
+        <option>AB+</option>
+        <option>AB-</option>
+    </select><br><br>
+
+    City:<br>
+    <input type="text" id="city"><br><br>
+
+    Phone:<br>
+    <input type="text" id="phone"><br><br>
+
+    <button type="submit">Register</button>
+
+</form>
+
+<h3>Registered Donors</h3>
+<div id="donorList"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
